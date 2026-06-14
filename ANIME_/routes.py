@@ -1,7 +1,7 @@
 import os
 from flask import render_template, redirect, flash, session, request, url_for
 from flask_login import login_user, logout_user, login_required
-from ext import app
+from ext import app, db
 from forms import RegisterForm, AnimeForm, LoginForm
 from models import Anime, Review, User
 
@@ -29,8 +29,8 @@ def register():
     if form.validate_on_submit():
         new_user = User(username=form.username.data, password=form.password.data)
         new_user.create()
-        flash("Successfully registered!")
-        return redirect("/")
+        flash("Successfully registered! Now you can log in.")
+        return redirect("/login")
     return render_template("register.html", form=form)
 
 
@@ -41,8 +41,10 @@ def login():
         user = User.query.filter(User.username == form.username.data).first()
         if user and user.check_password(form.password.data):
             login_user(user)
-            flash("Welcome to AnimeZone!")
+            flash("Welcome back to AnimeZone!")
             return redirect("/")
+        else:
+            flash("Invalid username or password.")
     return render_template("login.html", form=form)
 
 
@@ -71,7 +73,7 @@ def add_anime():
             img.save(directory)
 
         new_anime.create()
-        flash("Anime successfully added to database!")
+        flash("Anime successfully added and will now appear on Home page!")
         return redirect("/")
     return render_template("add_anime.html", form=form)
 

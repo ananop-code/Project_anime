@@ -5,62 +5,86 @@ with app.app_context():
     db.drop_all()
     db.create_all()
 
+
     admin = User(username="admin", password="Betty.bought.abit.of.butter", role="Admin")
     admin.create()
-
 
     initial_animes = [
         Anime(
             title="Jujutsu Kaisen", release_year=2020, image="jjk.jpg",
-            description_en="A boy swallows a cursed talisman - the finger of a demon - and becomes cursed himself. He enters a shaman's school to find all the demon's body parts.",
-            description_ka="ბიჭი ყლაპავს დაწყევლილ თილისმას - დემონის თითს - და თავადაც იწყევლება. ის შედის ჯადოქრების სკოლაში დემონის სხეულის ყველა ნაწილის საპოვნელად.",
-            description_ja="驚異的な身体能力を持つ高校生・虎杖悠仁が、特級呪物「両面宿儺の指」を喰らったことで呪いの世界へ足を踏み入れる。"
+            description_en="A high school student swallows a cursed talisman and joins a secret school for sorcerers.",
+            description_ka="სკოლის მოსწავლე ყლაპავს დაწყევლილ თილისმას და უერთდება ჯადოქრების საიდუმლო სკოლას.",
+            description_ja="特級呪物「両面宿儺の指」を喰らった少年・虎杖悠仁が呪いの戦いに身投じる。"
         ),
         Anime(
-            title="Spirited Away", release_year=2001, image="Spirited Away.jpg",
-            description_en="A young girl wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts.",
-            description_ka="პატარა გოგონა ხვდება ღმერთების, ჯადოქრებისა და სულების სამყაროში, სადაც ადამიანები ცხოველებად იქცევიან.",
-            description_ja="10歳の少女・千尋が、神々の集う不思議な世界に迷い込み、生き抜くために働くスタジオジブリの名作。"
+            title="Solo Leveling", release_year=2024, image="solo leveling.jpg",
+            description_en="In a world where hunters must battle deadly monsters, Sung Jinwoo, the weakest hunter, gains a mysterious system.",
+            description_ka="სამყაროში, სადაც მონადირეები ებრძვიან მონსტრებს, ყველაზე სუსტი მონადირე სუნგ ჯინვუ იღებს მისტიკურ სისტემას.",
+            description_ja="人類 ინოვაციურიアクション, 最弱ハンターの水篠旬が特別なシステムを得て世界最強へと駆け上がる。"
         ),
         Anime(
-            title="A Silent Voice", release_year=2016, image="Silent Voice.jpg",
-            description_en="A young man craves redemption after bullying a deaf girl in elementary school, searching for forgiveness.",
-            description_ka="ახალგაზრდა ბიჭი ეძებს გამოსყიდვას და პატიებას მას შემდეგ, რაც დაწყებით სკოლაში ყრუ გოგონას აბულინგებდა.",
-            description_ja="元ガキ大将の少年・石田将也が、小学校時代にイジメてしまった聴覚障害を持つ少女・西宮硝子との再会を通じて変わっていく物語。"
+            title="Oshi no Ko", release_year=2023, image="oshi no ko.jpg",
+            description_en="A gynecologist and his deceased patient are reborn as twins to a famous Japanese pop idol star.",
+            description_ka="ექიმი გინეკოლოგი და მისი გარდაცვლილი პაციენტი რეინკარნაციას განიცდიან და იბადებიან ცნობილი აიდოლის ტყუპებად.",
+            description_ja="芸能界の光と影を描く、アイドルの子どもに転生した双子の衝撃の物語。"
         ),
         Anime(
-            title="Hunter x Hunter", release_year=2011, image="HxH.jpg",
-            description_en="Gon Freecss sets out on a journey to become a Hunter and find his long-lost legendary father.",
-            description_ka="გონ ფრიკსი მიემგზავრება სამოგზაუროდ, რათა გახდეს მონადირე და იპოვოს თავისი ლეგენდარული მამა.",
-            description_ja="主人公のゴンが、生き別れた父親に会うため、過酷なハンター試験に挑む王道冒険アクション。"
+            title="Horimiya", release_year=2021, image="horimiya.jpg",
+            description_en="A sweet high school romance between a popular girl and an introverted, hidden punk classmate.",
+            description_ka="თბილი სასკოლო რომანტიკა პოპულარულ გოგონასა და ინტროვერტ, დამალული სტილის მქონე კლასელს შორის.",
+            description_ja="クラス一のモテ女子・堀さんと、実はネクラ男子の宮村くんの甘酸っぱい青春ラブコメ。"
         ),
         Anime(
-            title="One Piece", release_year=1999, image="one piece.jpg",
-            description_en="Monkey D. Luffy and his straw hat pirate crew sail across the seas to discover the ultimate treasure.",
-            description_ka="მანკი დ. ლუფი და მისი მეკობრეების გუნდი მიცურავენ ზღვებში უდიდესი განძის, ვან პისის საპოვნელად.",
-            description_ja="海賊王を目指す少年ルフィが仲間と共に大いなる航路を進む、日本を代表する大人気作。"
+            title="Bungo Stray Dogs", release_year=2016, image="bungo stray dogs.jpg",
+            description_en="An orphan joins an agency filled with individuals possessing supernatural powers based on literary figures.",
+            description_ka="ობოლი ბიჭი უერთდება დეტექტივების სააგენტოს, რომლის წევრებსაც აქვთ ზებუნებრივი ლიტერატურული ნიჭი.",
+            description_ja="実在の文豪の名を持つキャラクターたちが超能力で戦う異能アクションバトル。"
         ),
         Anime(
-            title="JoJo's Bizarre Adventure", release_year=2012, image="JOJO.jpg",
-            description_en="The mysterious and action-packed chronicle of the Joestar bloodline fighting evil across generations.",
-            description_ka="ჯოესტარების საგვარეულოს მისტიკური ქრონიკა, სადაც თაობები ებრძვიან ზებუნებრივ ბოროტებას.",
-            description_ja="ジョースター一族と宿敵・DIOらの世代を超えた熱い宿命のバトルを描く。"
+            title="Your Name", release_year=2016, image="ur name.jpg",
+            description_en="Two strangers find themselves linked in a bizarre way after body-swapping and dreaming of each other.",
+            description_ka="ორი უცნობი აღმოაჩენს, რომ უცნაურად უკავშირდებიან ერთმანეთს სხეულების გაცვლითა და სიზმრებით.",
+            description_ja="東京の少年と田舎の少女の身が入れ替わる、新海誠監督の大ヒットアニメ映画。"
         ),
         Anime(
             title="Tokyo Ghoul", release_year=2014, image="tokyo ghoul.jpg",
-            description_en="A Tokyo college student is attacked by a ghoul, turning into a half-ghoul hybrid caught between two worlds.",
-            description_ka="ტოკიოელი სტუდენტი ხდება გულის თავდასხმის მსხვერპლი, რის შემდეგაც იქცევა ნახევრად გულად და უწევს ორ სამყაროს შორის ცხოვრება.",
-            description_ja="人肉を喰らう怪人「喰種（グール）」が潜む東京で、半喰種になってしまった青年の苦悩と戦い。"
+            description_en="A college student is turned into a half-ghoul and must learn to live in a dark, predatory society.",
+            description_ka="სტუდენტი გადაიქცევა ნახევრად გულად და უწევს გადარჩენისთვის ბრძოლა ორ სამყაროს შორის.",
+            description_ja="人間を喰らう怪人「喰種」の世界に足を踏み入れた青年の悲劇と成長。"
         ),
         Anime(
             title="Demon Slayer (KNY)", release_year=2019, image="KNY.jpg",
-            description_en="Tanjiro Kamado fights demons to find a cure for his sister Nezuko, who was turned into a demon.",
-            description_ka="ტანჯირო კამადო ებრძვის დემონებს, რათა იპოვოს წამალი თავისი დის, ნეზუკოს გამოსაჯანმრთელებლად.",
-            description_ja="家族を惨殺され、鬼化してしまった妹を人間に戻すため、少年は「鬼殺隊」の道へ進む。"
+            description_en="Tanjiro Kamado sets out to become a demon slayer after his family is slaughtered and his sister turned.",
+            description_ka="ტანჯირო კამადო ხდება დემონებზე მონადირე, რათა იხსნას თავისი და, რომელიც დემონად იქცა.",
+            description_ja="鬼に変貌した妹を人間に戻すため、少年・炭治郎が過酷な旅に出る。"
+        ),
+        Anime(
+            title="Haikyuu!!", release_year=2014, image="Haikyuu.jpg",
+            description_en="Shoyo Hinata, determined to become a great volleyball player despite his small height, joins Karasuno High.",
+            description_ka="შოიო ჰინატა, რომელსაც სურს გახდეს ფრენბურთის ვარსკვლავი მიუხედავად დაბალი სიმაღლისა, უერთდება კარასუნოს გუნდს.",
+            description_ja="小柄な少年・日向翔陽がバレーボールにかける熱い青春スポーツアニメ。"
+        ),
+        Anime(
+            title="Death Note", release_year=2006, image="Death Note.jpg",
+            description_en="A brilliant high school student discovers a supernatural notebook that grants him the power to kill anyone.",
+            description_ka="გენიალური მოსწავლე პოულობს მისტიკურ რვეულს, რომლის დახმარებითაც შეუძლია ნებისმიერი ადამიანის მოკვლა მისი სახელის ჩაწერით.",
+            description_ja="名前を書かれた人間は死ぬ「死神のノート」を巡る天才たちの頭脳戦。"
+        ),
+        Anime(
+            title="Wind Breaker", release_year=2024, image="wind breaker.jpg",
+            description_en="Haruka Sakura wants nothing to do with weaklings—he's only interested in the strongest of the strong at Furin High.",
+            description_ka="ჰარუკა საკურას მხოლოდ ძლიერებთან ბრძოლა აინტერესებს ფურინის სკოლაში, რომელიც ქალაქს იცავს.",
+            description_ja="街を守る英雄となった不良高校生たちの喧嘩と友情を描く、新世代ヤンキーアニメ。"
+        ),
+        Anime(
+            title="Paprika", release_year=2006, image="paprika.jpg",
+            description_en="In the near future, a revolutionary device allows therapists to enter into patients' dreams.",
+            description_ka="ახლო მომავალში, რევოლუციური მოწყობილობა ფსიქოთერაპევტებს საშუალებას აძლევს შევიდნენ პაციენტების სიზმრებში.",
+            description_ja="今敏監督による、他人の夢を共有するデバイスを巡るサイケデリックな傑作SF映画。"
         )
     ]
 
     for anime in initial_animes:
         anime.create()
 
-    print("successfully updated")
+    print("seccesful")
